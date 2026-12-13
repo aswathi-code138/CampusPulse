@@ -1,0 +1,15 @@
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Dependencies (this project has none, but keep the repo clean)
+node_modules/
+
+# Local screenshots / scratch files
+*.log

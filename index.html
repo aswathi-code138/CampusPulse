@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusPulse — Turn campus notices into clear next steps</title>
+  <meta name="description" content="CampusPulse reads student announcements from WhatsApp, email and college groups, then pulls out deadlines, opportunities and tasks. Rule-based extraction, 100% local." />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Icon sprite: stroke icons, 24x24 grid -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3.5l1.7 4.4 4.4 1.7-4.4 1.7L11 15.7 9.3 11.3 4.9 9.6l4.4-1.7L11 3.5z"/><path d="M18.2 14.6l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3z"/></symbol>
+      <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3 12.5h18"/></symbol>
+      <symbol id="i-check-square" viewBox="0 0 24 24"><path d="M8.5 11.8l2.4 2.4 4.6-4.8"/><rect x="3" y="3" width="18" height="18" rx="5"/></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4.5h11a1 1 0 0 1 1 1V21l-6.5-4.4L5.5 21V5.5a1 1 0 0 1 1-1z"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10.5h18"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4 2.9 17.1a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0z"/><path d="M12 9v4.5"/><circle cx="12" cy="16.8" r=".9"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.2 7l.9 12.1A2 2 0 0 0 9.1 21h5.8a2 2 0 0 0 2-1.9L17.8 7"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.6l4.8 4.9L19.5 6.8"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h14.5"/><path d="M13.5 6.2l6 5.8-6 5.8"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.5"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.6 8.6 12 4.2l9.4 4.4L12 13 2.6 8.6z"/><path d="M6.2 10.6V16c0 1.7 2.6 3 5.8 3s5.8-1.3 5.8-3v-5.4"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.6 13.4a4 4 0 0 0 5.7 0l2.2-2.2a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M13.4 10.6a4 4 0 0 0-5.7 0l-2.2 2.2a4 4 0 0 0 5.7 5.7l1.2-1.2"/></symbol>
+      <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M9 7.5h1M14 7.5h1M9 11.5h1M14 11.5h1M9 15.5h1M14 15.5h1"/><path d="M10.5 21v-3h3v3"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.6 20.2a6.5 6.5 0 0 1 12.8 0"/><path d="M16.2 4.7a3.6 3.6 0 0 1 0 6.9"/><path d="M17.8 14.7a6.5 6.5 0 0 1 3.6 5.5"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7"/><path d="M16.2 16.2 21 21"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11.4A8 8 0 0 0 6.3 6L4 8.2"/><path d="M4 4.2v4h4"/><path d="M4 12.6A8 8 0 0 0 17.7 18l2.3-2.2"/><path d="M20 19.8v-4h-4"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><circle cx="12" cy="7.8" r=".9"/></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3.5 5.5h17l-6.8 7.8V20l-3.4 1.6v-8.3L3.5 5.5z"/></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 12.5h4.6l1.6 3h5.6l1.6-3H21"/><path d="M5.4 4.8h13.2l2.4 7.7v5.1a2.4 2.4 0 0 1-2.4 2.4H5.4A2.4 2.4 0 0 1 3 17.6v-5.1l2.4-7.7z"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3.2H7.4A2.4 2.4 0 0 0 5 5.6v12.8a2.4 2.4 0 0 0 2.4 2.4h9.2a2.4 2.4 0 0 0 2.4-2.4V8.2L14 3.2z"/><path d="M13.8 3.4v4.9h5"/><path d="M8.8 13h6.4M8.8 16.6h4.2"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 15.2V10a6 6 0 1 0-12 0v5.2L4 18.2h16l-2-3z"/><path d="M9.8 21h4.4"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2l7.4 3v5.6c0 4.3-3 7.7-7.4 9-4.4-1.3-7.4-4.7-7.4-9V6.2l7.4-3z"/><path d="M9.2 12l2 2 3.6-3.8"/></symbol>
+      <symbol id="i-wand" viewBox="0 0 24 24"><path d="M5 19L16.4 7.6"/><path d="M14.6 5.8l3.6 3.6"/><path d="M18.4 3.2l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7.7-1.7z"/><path d="M6.4 4.6l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5L4.3 6.7l1.5-.6.6-1.5z"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11.5" height="11.5" rx="2.5"/><path d="M15 6.5V6A2.5 2.5 0 0 0 12.5 3.5H6A2.5 2.5 0 0 0 3.5 6v6.5A2.5 2.5 0 0 0 6 15h.5"/></symbol>
+      <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3.5 17l5.5-5.6 3.6 3.4L20 7.2"/><path d="M15.4 7.2H20v4.6"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app-shell">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M3 18.5h5.2l2.6-7.6 4.4 13 3.2-9.4 2.2 4h8.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>CampusPulse</strong>
+          <small>Student Life &amp; Learning</small>
+        </span>
+      </div>
+
+      <nav class="nav" id="nav">
+        <p class="nav-label">Workspace</p>
+        <button class="nav-item is-active" data-goto="dashboard" type="button">
+          <svg class="icon"><use href="#i-grid"/></svg><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-goto="analyzer" type="button">
+          <svg class="icon"><use href="#i-sparkles"/></svg><span>Notice Analyzer</span>
+        </button>
+        <button class="nav-item" data-goto="tasks" type="button">
+          <svg class="icon"><use href="#i-check-square"/></svg><span>Tasks</span>
+          <span class="nav-badge" id="navTaskBadge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-goto="opportunities" type="button">
+          <svg class="icon"><use href="#i-briefcase"/></svg><span>Opportunities</span>
+          <span class="nav-badge" id="navOppBadge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-goto="library" type="button">
+          <svg class="icon"><use href="#i-bookmark"/></svg><span>Saved Notices</span>
+        </button>
+
+        <p class="nav-label nav-label--second">Good to know</p>
+        <div class="sidebar-note">
+          <div class="sidebar-note-head">
+            <svg class="icon"><use href="#i-shield"/></svg><span>100% on-device</span>
+          </div>
+          <p>Every notice you paste stays in this browser. No account, no server, no upload.</p>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="engine-chip" title="Extraction method used by this build">
+          <span class="dot"></span>
+          <div>
+            <strong>Rule-based engine</strong>
+            <small>v1.0 · not an LLM</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <!-- ================= MAIN ================= -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn topbar-menu" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+        <div class="crumbs">
+          <span>CampusPulse</span>
+          <svg class="icon crumb-sep"><use href="#i-arrow-right"/></svg>
+          <strong id="crumbCurrent">Dashboard</strong>
+        </div>
+        <div class="topbar-actions">
+          <span class="topbar-date" id="topbarDate"></span>
+          <button class="btn btn-primary btn-sm" type="button" data-demo>
+            <svg class="icon"><use href="#i-wand"/></svg><span>Try Demo</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="view-root" id="viewRoot">
+        <!-- ================= DASHBOARD ================= -->
+        <section class="view is-active" data-view="dashboard" id="view-dashboard">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span> Student Life &amp; Learning</p>
+              <h1 class="page-title" id="greeting">Welcome back</h1>
+              <p class="page-sub">Everything your campus announced, turned into what you actually need to do.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-ghost" type="button" data-goto="analyzer">
+                <svg class="icon"><use href="#i-plus"/></svg><span>New notice</span>
+              </button>
+              <button class="btn btn-primary" type="button" data-demo>
+                <svg class="icon"><use href="#i-wand"/></svg><span>Try Demo</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat-card">
+              <div class="stat-top">
+                <span class="stat-icon stat-icon--indigo"><svg class="icon"><use href="#i-inbox"/></svg></span>
+                <span class="stat-trend" id="statTotalTrend">all time</span>
+              </div>
+              <p class="stat-value" id="statTotal">0</p>
+              <p class="stat-label">Total tasks</p>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top">
+                <span class="stat-icon stat-icon--amber"><svg class="icon"><use href="#i-clock"/></svg></span>
+                <span class="stat-trend" id="statPendingTrend">open</span>
+              </div>
+              <p class="stat-value" id="statPending">0</p>
+              <p class="stat-label">Pending</p>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top">
+                <span class="stat-icon stat-icon--green"><svg class="icon"><use href="#i-check-square"/></svg></span>
+                <span class="stat-trend" id="statDoneTrend">done</span>
+              </div>
+              <p class="stat-value" id="statDone">0</p>
+              <p class="stat-label">Completed</p>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top">
+                <span class="stat-icon stat-icon--rose"><svg class="icon"><use href="#i-alert"/></svg></span>
+                <span class="stat-trend" id="statSoonTrend">next 7 days</span>
+              </div>
+              <p class="stat-value" id="statSoon">0</p>
+              <p class="stat-label">Upcoming deadlines</p>
+            </article>
+          </div>
+
+          <div class="dash-grid">
+            <article class="card card-pad">
+              <header class="card-head">
+                <div>
+                  <h2 class="card-title">Upcoming deadlines</h2>
+                  <p class="card-sub">Pulled from your saved notices and tasks.</p>
+                </div>
+                <button class="link-btn" type="button" data-goto="tasks">View tasks <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+              </header>
+              <ul class="timeline" id="dashDeadlines"></ul>
+            </article>
+
+            <article class="card card-pad">
+              <header class="card-head">
+                <div>
+                  <h2 class="card-title">Recent announcements</h2>
+                  <p class="card-sub">The last notices you analyzed.</p>
+                </div>
+                <button class="link-btn" type="button" data-goto="library">Library <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+              </header>
+              <ul class="notice-list" id="dashRecent"></ul>
+            </article>
+          </div>
+
+          <div class="dash-grid dash-grid--split">
+            <article class="card card-pad progress-card">
+              <header class="card-head">
+                <div>
+                  <h2 class="card-title">Progress this week</h2>
+                  <p class="card-sub">Completed vs. open work in your task list.</p>
+                </div>
+              </header>
+              <div class="progress-body">
+                <div class="ring" id="progressRing" style="--pct:0">
+                  <div class="ring-inner">
+                    <strong id="progressPct">0%</strong>
+                    <small>complete</small>
+                  </div>
+                </div>
+                <ul class="legend" id="progressLegend"></ul>
+              </div>
+            </article>
+
+            <article class="card card-pad">
+              <header class="card-head">
+                <div>
+                  <h2 class="card-title">How CampusPulse reads a notice</h2>
+                  <p class="card-sub">Three passes, no guesswork.</p>
+                </div>
+              </header>
+              <ol class="steps">
+                <li>
+                  <span class="step-num">1</span>
+                  <div><strong>Split &amp; scan</strong><p>Your text is broken into sentences and scanned for date patterns, action verbs and opportunity keywords.</p></div>
+                </li>
+                <li>
+                  <span class="step-num">2</span>
+                  <div><strong>Score the sentences</strong><p>Sentences containing deadlines, money, eligibility or instructions rank highest as “important”.</p></div>
+                </li>
+                <li>
+                  <span class="step-num">3</span>
+                  <div><strong>Build your checklist</strong><p>Action sentences become tasks. Dates are only attached when they literally appear in the text.</p></div>
+                </li>
+              </ol>
+              <p class="honest-note"><svg class="icon"><use href="#i-info"/></svg><span>This is deterministic pattern matching, not AI. It will miss unusual wording — always skim the original notice.</span></p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= ANALYZER ================= -->
+        <section class="view" data-view="analyzer" id="view-analyzer">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span> Notice Analyzer</p>
+              <h1 class="page-title">Paste a notice, get a plan</h1>
+              <p class="page-sub">Drop in the message from your class group. CampusPulse finds the deadlines, the instructions and anything worth applying to.</p>
+            </div>
+          </div>
+
+          <div class="analyzer-grid">
+            <div class="composer-col">
+              <article class="card card-pad composer">
+                <header class="card-head">
+                  <div>
+                    <h2 class="card-title">Notice text</h2>
+                    <p class="card-sub">WhatsApp, email, PDF copy — plain text works best.</p>
+                  </div>
+                  <span class="char-count" id="charCount">0 chars</span>
+                </header>
+
+                <label class="sr-only" for="noticeInput">Announcement text</label>
+                <textarea id="noticeInput" class="textarea" spellcheck="true" placeholder="Paste the announcement here. Example:&#10;&#10;Dear students, the mid-semester examination for CSE 3rd semester will be held on 18 December 2026 at 10:00 AM in Block C. Hall tickets must be collected from the department office by 15 December 2026. Registration for the winter internship at Infosys closes on 20/12/2026. Apply at https://careers.example.com/winter"></textarea>
+
+                <div class="input-meta">
+                  <span id="inputHint">Nothing leaves your browser.</span>
+                  <button class="link-btn link-btn--muted" type="button" id="clearInputBtn">Clear</button>
+                </div>
+
+                <div class="composer-actions">
+                  <button class="btn btn-primary btn-block" type="button" id="analyzeBtn">
+                    <svg class="icon"><use href="#i-sparkles"/></svg><span>Analyze notice</span>
+                  </button>
+                </div>
+
+                <div class="samples">
+                  <p class="samples-label">Or start from a sample</p>
+                  <div class="chip-row" id="sampleChips"></div>
+                </div>
+
+                <div class="composer-foot">
+                  <p class="mini-note"><svg class="icon"><use href="#i-shield"/></svg><span>Stored locally. You can delete any notice at any time.</span></p>
+                </div>
+              </article>
+            </div>
+
+            <div class="results-col" id="resultsCol">
+              <article class="card results-empty" id="resultsEmpty">
+                <span class="empty-orb"><svg class="icon"><use href="#i-file"/></svg></span>
+                <h3>No notice analyzed yet</h3>
+                <p>Paste an announcement and hit <strong>Analyze notice</strong>. You'll get a plain-English summary, the sentences that matter, a deadline table and ready-made tasks.</p>
+                <button class="btn btn-soft" type="button" data-demo>
+                  <svg class="icon"><use href="#i-wand"/></svg><span>Run the demo notice</span>
+                </button>
+              </article>
+              <div id="resultsMount"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= OPPORTUNITIES ================= -->
+        <section class="view" data-view="opportunities" id="view-opportunities">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span> Opportunity Tracker</p>
+              <h1 class="page-title">Internships, placements &amp; more</h1>
+              <p class="page-sub">Every opportunity CampusPulse spotted in your notices, with the details it could actually find.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-ghost" type="button" data-goto="analyzer">
+                <svg class="icon"><use href="#i-plus"/></svg><span>Analyze a notice</span>
+              </button>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <div class="segmented" id="oppFilters" role="tablist" aria-label="Filter opportunities">
+              <button class="seg is-active" data-opp-filter="all" type="button">All</button>
+              <button class="seg" data-opp-filter="internship" type="button">Internships</button>
+              <button class="seg" data-opp-filter="placement" type="button">Placements</button>
+              <button class="seg" data-opp-filter="scholarship" type="button">Scholarships</button>
+              <button class="seg" data-opp-filter="event" type="button">Events</button>
+            </div>
+          </div>
+          <div class="opp-grid" id="oppGrid"></div>
+        </section>
+
+        <!-- ================= TASKS ================= -->
+        <section class="view" data-view="tasks" id="view-tasks">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span> Task Manager</p>
+              <h1 class="page-title">Your responsibilities</h1>
+              <p class="page-sub">One list for every “please do this” your college sent. Add your own or generate them from a notice.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-ghost" type="button" data-goto="analyzer">
+                <svg class="icon"><use href="#i-sparkles"/></svg><span>Generate from notice</span>
+              </button>
+            </div>
+          </div>
+
+          <article class="card card-pad task-composer">
+            <form id="taskForm" class="task-form" autocomplete="off">
+              <div class="field field--grow">
+                <label for="taskTitle">New task</label>
+                <input type="text" id="taskTitle" class="input" placeholder="e.g. Collect hall ticket from department office" maxlength="140" />
+              </div>
+              <div class="field">
+                <label for="taskDue">Due date</label>
+                <input type="date" id="taskDue" class="input" />
+              </div>
+              <div class="field">
+                <label for="taskCategory">Category</label>
+                <select id="taskCategory" class="input select">
+                  <option value="General">General</option>
+                  <option value="Assignment">Assignment</option>
+                  <option value="Exam">Exam</option>
+                  <option value="Registration">Registration</option>
+                  <option value="Application">Application</option>
+                  <option value="Event">Event</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="taskPriority">Priority</label>
+                <select id="taskPriority" class="input select">
+                  <option value="Medium">Medium</option>
+                  <option value="High">High</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+              <button class="btn btn-primary task-add" type="submit">
+                <svg class="icon"><use href="#i-plus"/></svg><span>Add task</span>
+              </button>
+            </form>
+            <p class="form-error" id="taskError" hidden></p>
+          </article>
+
+          <div class="filter-bar filter-bar--tasks">
+            <div class="segmented" id="taskFilters" role="tablist" aria-label="Filter tasks">
+              <button class="seg is-active" data-task-filter="all" type="button">All <span id="countAll">0</span></button>
+              <button class="seg" data-task-filter="pending" type="button">Pending <span id="countPending">0</span></button>
+              <button class="seg" data-task-filter="completed" type="button">Completed <span id="countCompleted">0</span></button>
+            </div>
+            <button class="link-btn link-btn--muted" type="button" id="clearCompletedBtn">Clear completed</button>
+          </div>
+
+          <div class="task-list" id="taskList"></div>
+        </section>
+
+        <!-- ================= LIBRARY ================= -->
+        <section class="view" data-view="library" id="view-library">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span> Saved Notices</p>
+              <h1 class="page-title">Your notice archive</h1>
+              <p class="page-sub">Everything you've saved, kept in this browser so you can re-open a notice without hunting through chats.</p>
+            </div>
+          </div>
+          <div class="library-grid" id="libraryGrid"></div>
+        </section>
+      </main>
+
+      <footer class="site-foot">
+        <span>CampusPulse · built for the Student Life &amp; Learning track</span>
+        <span class="foot-dot"></span>
+        <span>Rule-based extraction · no data leaves this device</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toasts" role="status" aria-live="polite"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/extract.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
