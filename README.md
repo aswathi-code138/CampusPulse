@@ -109,6 +109,13 @@ Tasks, saved notices and tracked opportunities are written to `localStorage` and
 There are no paid APIs, no API keys, no backend and no tracking.
 
 ---
+# CampusPulse – Student Life & Learning
+
+**Live Demo:** https://campuspulse-itmz.netlify.app/
+
+A smart, browser-based campus notice analyzer that converts college announcements into actionable tasks, deadlines, and opportunities.
+
+**GitHub Repository:** https://github.com/aswathi-code138/CampusPulse
 
 ## Getting started
 
@@ -210,26 +217,31 @@ Expected output ends with `PASSED all N tests`.
 
 ## Deploying
 
-### Netlify (drag and drop)
+### Live Application
 
-1. Go to <https://app.netlify.com/drop>.
-2. Drag the project folder onto the page.
-3. Netlify serves `index.html` at the root. No build command, no publish directory changes needed.
+CampusPulse is deployed on Netlify and connected to GitHub.
 
-### Netlify (from GitHub)
+**Live Demo:** https://campuspulse-itmz.netlify.app/
 
-1. Push the repo to GitHub (see below).
-2. In Netlify: **Add new site → Import an existing project → GitHub**.
-3. Build command: *(leave empty)*. Publish directory: `.`.
-4. Deploy.
+Every new push to the `main` branch automatically triggers a new deployment.
 
-### GitHub Pages (alternative)
+### Deploy your own copy using Netlify
 
-**Settings → Pages → Source: Deploy from a branch → `main` / root.** The site appears at `https://<user>.github.io/<repo>/`.
+1. Fork or clone this repository.
+2. Log in to [Netlify](https://app.netlify.com/).
+3. Select **Add new project → Import an existing project**.
+4. Connect your GitHub account and select the repository.
+5. Leave the build command empty.
+6. Set the publish directory to `.`.
+7. Click **Deploy**.
+
+### GitHub Pages (Alternative)
+
+**Settings → Pages → Source: Deploy from a branch → `main` / root.**
+
+The site will be available at `https://<user>.github.io/<repo>/`.
 
 > The app uses relative paths only, so it works from a subdirectory as well as a domain root.
-
----
 
 ## Limitations
 
